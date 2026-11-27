@@ -1,8 +1,26 @@
 import Image from "next/image";
+import { SignInButton, SignUpButton } from "@clerk/nextjs";
+import { auth } from "@clerk/nextjs/server";
+import { redirect } from "next/navigation";
+import { Button } from "@/components/ui/button";
 
-export default function Home() {
+export default async function Home() {
+  const { isAuthenticated } = await auth();
+
+  if (isAuthenticated) {
+    redirect("/dashboard");
+  }
+
   return (
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
+      <header className="flex w-full max-w-3xl items-center justify-end gap-3 px-16 pt-6">
+        <SignInButton mode="modal">
+          <Button variant="outline">Sign in</Button>
+        </SignInButton>
+        <SignUpButton mode="modal">
+          <Button>Sign up</Button>
+        </SignUpButton>
+      </header>
       <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
         <Image
           className="dark:invert h-5 w-[100px]"
