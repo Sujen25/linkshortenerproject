@@ -11,9 +11,9 @@ const links = [
 ];
 
 const features = [
-  { icon: Tags, title: "Make every link yours", text: "Replace long URLs with short, memorable links and custom slugs that are easy to share." },
-  { icon: BarChart3, title: "See what gets clicked", text: "Get a clear view of link activity and understand which shares are reaching people." },
-  { icon: MousePointerClick, title: "Keep the good ones close", text: "Bring your links together in one tidy place and find the right one whenever you need it." },
+  { icon: Tags, title: "Custom links that sound like you", text: "Turn long URLs into memorable short links, with custom slugs that are easy to recognize and share." },
+  { icon: BarChart3, title: "See what gets clicked", text: "Check link activity and click trends to understand which shares are reaching people." },
+  { icon: MousePointerClick, title: "Every link, easy to find", text: "Bring your links together in one tidy place and find the right one whenever you need it." },
 ];
 
 export default async function Home() {
@@ -50,7 +50,7 @@ export default async function Home() {
           <div className="flex min-h-[350px]">
             <aside className="hidden w-52 shrink-0 border-r border-[#eceee7] p-5 sm:block"><div className="mb-8 flex items-center gap-2 text-sm font-semibold"><Link2 className="size-4"/> shortly</div><p className="mb-3 text-[10px] font-semibold uppercase  text-[#a2a89f]">Workspace</p><p className="rounded-lg bg-[#f1f3eb] px-2.5 py-2 text-xs font-semibold">All links</p><p className="px-2.5 py-2 text-xs text-[#818a81]">Activity</p></aside>
             <div className="min-w-0 flex-1 p-4 sm:p-7 lg:p-9">
-              <div className="flex flex-wrap items-start justify-between gap-4"><div><p className="text-xs text-[#899188]">MONDAY, JUNE 16</p><h2 className="mt-1 text-xl font-semibold sm:text-2xl">Your links</h2></div><span className="rounded-full bg-[#f4f6ed] px-2.5 py-1 text-[10px] font-semibold  text-[#788b48]">DEMO DATA</span></div>
+              <div className="flex flex-wrap items-start justify-between gap-4"><div><p className="text-xs text-[#899188]">YOUR LINK WORKSPACE</p><h2 className="mt-1 text-xl font-semibold sm:text-2xl">Your links</h2></div><span className="rounded-full bg-[#f4f6ed] px-2.5 py-1 text-[10px] font-semibold  text-[#788b48]">DEMO DATA</span></div>
               <div className="mt-6 flex items-center gap-3 rounded-xl border border-[#e5e8df] bg-[#fbfcf9] p-3 sm:p-4"><span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#eaf0dc] text-[#718a39]"><Link2 className="size-4"/></span><div className="min-w-0"><p className="truncate text-xs font-semibold sm:text-sm">Paste a long URL to shorten it</p><p className="mt-1 truncate text-[11px] text-[#9aa198]">https://yourwebsite.com/your-very-long-link...</p></div><span className="ml-auto hidden shrink-0 items-center gap-1 rounded-lg bg-[#17221e] px-3 py-2 text-xs text-white sm:flex"><Sparkles className="size-3.5 text-[#d7ff70]"/> Shorten</span></div>
               <div className="mt-6 grid grid-cols-[minmax(0,1.3fr)_minmax(75px,0.7fr)_55px] gap-3 border-b border-[#eceee7] px-1 pb-3 text-[10px] font-semibold uppercase  text-[#a0a69e] sm:grid-cols-[minmax(0,1.5fr)_minmax(120px,1fr)_80px_65px]"><span>Short link</span><span className="hidden sm:block">Destination</span><span>Clicks</span><span>Trend</span></div>
               {links.map((link) => <div key={link.slug} className="grid grid-cols-[minmax(0,1.3fr)_minmax(75px,0.7fr)_55px] items-center gap-3 border-b border-[#f0f1ec] px-1 py-4 last:border-0 sm:grid-cols-[minmax(0,1.5fr)_minmax(120px,1fr)_80px_65px]"><div className="min-w-0"><p className="truncate text-xs font-semibold text-[#637c2f] sm:text-sm">sht.ly/{link.slug}</p><p className="mt-1 truncate text-[10px] text-[#9aa198] sm:hidden">{link.destination}</p></div><span className="hidden truncate text-xs text-[#858d84] sm:block">{link.destination}</span><span className="text-xs tabular-nums">{link.clicks}</span><span className="text-[10px] font-semibold text-[#6c8c38]">{link.change}</span></div>)}

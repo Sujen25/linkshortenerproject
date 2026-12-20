@@ -1,3 +1,7 @@
+---
+description: Read this file before implementing or modifying authentication in the project.
+---
+
 # Clerk Authentication
 
 - Clerk is the app's only authentication provider and system. Do not add independent auth providers, credential flows, or session mechanisms; handle authentication through Clerk.
