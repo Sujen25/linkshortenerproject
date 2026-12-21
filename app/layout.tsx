@@ -2,6 +2,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 import { shadcn } from "@clerk/ui/themes";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -24,24 +25,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <Script
+          id="theme-init"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("shortly-theme");var d=t==="dark"||(t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);}catch(e){}})();`,
+          }}
+        />
         <ClerkProvider
           appearance={{
             theme: shadcn,
-            variables: {
-              colorBackground: "#09090b",
-              colorForeground: "#fafafa",
-              colorInput: "#18181b",
-              colorInputForeground: "#fafafa",
-              colorMuted: "#18181b",
-              colorMutedForeground: "#a1a1aa",
-              colorNeutral: "#a1a1aa",
-              colorBorder: "#27272a",
-              colorPrimary: "#fafafa",
-              colorPrimaryForeground: "#09090b",
-            },
           }}
         >
           {children}
