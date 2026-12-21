@@ -24,7 +24,7 @@ const NOT_SIGNED_IN = "You must be signed in";
 const NOT_FOUND = "Link not found";
 const GENERIC_ERROR = "Something went wrong. Please try again.";
 
-const idSchema = z.uuid();
+const idSchema = z.number().int().positive().max(2147483647);
 
 function parseInput(formData: FormData) {
   return linkInputSchema.safeParse({
@@ -61,7 +61,7 @@ export async function createLink(_prev: LinkFormState, formData: FormData): Prom
 }
 
 export async function updateLink(
-  id: string,
+  id: number,
   _prev: LinkFormState,
   formData: FormData,
 ): Promise<LinkFormState> {
@@ -90,7 +90,7 @@ export async function updateLink(
   return { ok: true };
 }
 
-export async function deleteLink(id: string): Promise<ActionResult> {
+export async function deleteLink(id: number): Promise<ActionResult> {
   const { userId } = await auth();
   if (!userId) return { ok: false, message: NOT_SIGNED_IN };
 

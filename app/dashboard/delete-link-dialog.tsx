@@ -18,7 +18,7 @@ import { Button } from "@/components/ui/button";
 
 import { deleteLink } from "./actions";
 
-export function DeleteLinkDialog({ id, slug }: { id: string; slug: string }) {
+export function DeleteLinkDialog({ id, slug }: { id: number; slug: string }) {
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState<string>();
   const [pending, startTransition] = useTransition();

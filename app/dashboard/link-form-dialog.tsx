@@ -18,7 +18,7 @@ import { Label } from "@/components/ui/label";
 
 import { createLink, updateLink, type LinkFormState } from "./actions";
 
-type LinkValues = { id: string; slug: string; targetUrl: string };
+type LinkValues = { id: number; slug: string; targetUrl: string };
 
 function LinkForm({ link, onSuccess }: { link?: LinkValues; onSuccess: () => void }) {
   const [slug, setSlug] = useState(link?.slug ?? "");
